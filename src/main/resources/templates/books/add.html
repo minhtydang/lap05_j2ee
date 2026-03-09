@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{_layout}">
+<head>
+    <title>Thêm / Sửa sách</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-pencil-square"></i>
+                        <span th:text="${book.id != null ? 'Chỉnh sửa sách' : 'Thêm sách mới'}"></span>
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/books/save}" th:object="${book}" method="post">
+                        <!-- Hidden ID field for edit -->
+                        <input type="hidden" th:field="*{id}" />
+
+                        <!-- Tiêu đề -->
+                        <div class="mb-3">
+                            <label for="title" class="form-label">Tiêu đề <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="title"
+                                   th:field="*{title}" placeholder="Nhập tiêu đề sách"
+                                   th:classappend="${#fields.hasErrors('title')} ? 'is-invalid'" />
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('title')}"
+                                 th:errors="*{title}"></div>
+                        </div>
+
+                        <!-- Tác giả -->
+                        <div class="mb-3">
+                            <label for="author" class="form-label">Tác giả</label>
+                            <input type="text" class="form-control" id="author"
+                                   th:field="*{author}" placeholder="Nhập tên tác giả" />
+                        </div>
+
+                        <!-- Giá -->
+                        <div class="mb-3">
+                            <label for="price" class="form-label">Giá <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control" id="price"
+                                   th:field="*{price}" placeholder="Nhập giá sách"
+                                   th:classappend="${#fields.hasErrors('price')} ? 'is-invalid'" />
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('price')}"
+                                 th:errors="*{price}"></div>
+                        </div>
+
+                        <!-- Thể loại -->
+                        <div class="mb-3">
+                            <label for="category" class="form-label">Thể loại</label>
+                            <select class="form-select" id="category" name="category.id">
+                                <option value="">-- Chọn thể loại --</option>
+                                <option th:each="cat : ${categories}"
+                                        th:value="${cat.id}"
+                                        th:text="${cat.name}"
+                                        th:selected="${book.category != null and book.category.id == cat.id}"></option>
+                            </select>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex justify-content-between">
+                            <a th:href="@{/books}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Quay lại
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-save"></i> Lưu sách
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

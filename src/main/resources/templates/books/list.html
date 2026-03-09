@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{_layout}">
+<head>
+    <title>Danh sách sách</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="bi bi-journal-bookmark"></i> Danh sách sách</h2>
+        <a th:href="@{/books/add}" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Thêm sách mới
+        </a>
+    </div>
+
+    <!-- Thông báo khi không có sách -->
+    <div th:if="${#lists.isEmpty(books)}" class="alert alert-info text-center">
+        <i class="bi bi-info-circle"></i> Chưa có sách nào trong hệ thống.
+        <a th:href="@{/books/add}" class="alert-link">Thêm sách mới ngay!</a>
+    </div>
+
+    <!-- Bảng danh sách sách -->
+    <div th:unless="${#lists.isEmpty(books)}">
+        <table class="table table-bordered table-hover table-striped">
+            <thead class="table-primary">
+                <tr>
+                    <th style="width: 5%">STT</th>
+                    <th style="width: 25%">Tiêu đề</th>
+                    <th style="width: 20%">Tác giả</th>
+                    <th style="width: 15%">Giá</th>
+                    <th style="width: 15%">Thể loại</th>
+                    <th style="width: 20%" class="text-center">Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="book, iterStat : ${books}">
+                    <td th:text="${iterStat.index + 1}"></td>
+                    <td th:text="${book.title}"></td>
+                    <td th:text="${book.author}"></td>
+                    <td th:text="${#numbers.formatInteger(book.price, 1, 'COMMA')}"></td>
+                    <td th:text="${book.category != null ? book.category.name : 'N/A'}"></td>
+                    <td class="text-center">
+                        <a th:href="@{/books/edit/{id}(id=${book.id})}"
+                           class="btn btn-warning btn-sm me-1">
+                            <i class="bi bi-pencil-square"></i> Sửa
+                        </a>
+                        <a th:href="@{/books/delete/{id}(id=${book.id})}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Bạn có chắc chắn muốn xóa sách này?')">
+                            <i class="bi bi-trash"></i> Xóa
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

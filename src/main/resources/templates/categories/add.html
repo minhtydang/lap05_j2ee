@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{_layout}">
+<head>
+    <title>Thêm / Sửa thể loại</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-pencil-square"></i>
+                        <span th:text="${category.id != 0 ? 'Chỉnh sửa thể loại' : 'Thêm thể loại mới'}"></span>
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/categories/save}" th:object="${category}" method="post">
+                        <!-- Hidden ID field for edit -->
+                        <input type="hidden" th:field="*{id}" />
+
+                        <!-- Tên thể loại -->
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Tên thể loại <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="name"
+                                   th:field="*{name}" placeholder="Nhập tên thể loại"
+                                   th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'" />
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('name')}"
+                                 th:errors="*{name}"></div>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex justify-content-between">
+                            <a th:href="@{/categories}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Quay lại
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-save"></i> Lưu thể loại
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
